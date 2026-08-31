@@ -1,0 +1,5 @@
+# Placeholder domain — update alongside index.html and src/data/constants.ts before launch.
+User-agent: *
+Allow: /
+
+Sitemap: https://www.wiktechsolution.example/sitemap.xml

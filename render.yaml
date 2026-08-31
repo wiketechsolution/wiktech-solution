@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: wiktech-solution
+    runtime: node
+    plan: free
+    buildCommand: npm install && npm run build
+    startCommand: npm run api
+    envVars:
+      - key: NODE_VERSION
+        value: 20
