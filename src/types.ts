@@ -96,6 +96,7 @@ export interface BlogPost {
   description: string;
   readingTime: string;
   gradient: string;
+  image: string;
 }
 
 export type SubmitState = "idle" | "submitting" | "success" | "error";

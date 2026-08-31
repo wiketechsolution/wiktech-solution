@@ -23,6 +23,15 @@ const icons: Record<string, LucideIcon> = {
   Clapperboard,
 };
 
+const chipStyles = [
+  "bg-accent-500/15 text-accent-300",
+  "bg-mint-500/15 text-mint-500",
+  "bg-rose-500/15 text-rose-300",
+  "bg-sky-500/15 text-sky-300",
+  "bg-amber-500/15 text-amber-300",
+  "bg-accent-500/15 text-accent-300",
+];
+
 export default function Services() {
   return (
     <section id="services" className="section">
@@ -41,7 +50,7 @@ export default function Services() {
                 <article className="card group relative flex h-full flex-col overflow-hidden p-7 transition-all duration-300 hover:-translate-y-1 hover:border-accent-400/30 hover:bg-white/[0.05]">
                   <div className="absolute -right-8 -top-8 h-28 w-28 rounded-full bg-accent-500/10 blur-2xl transition-opacity duration-300 group-hover:opacity-100 opacity-0" />
 
-                  <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-accent-500/15 text-accent-300">
+                  <div className={`flex h-12 w-12 items-center justify-center rounded-xl ${chipStyles[i % chipStyles.length]}`}>
                     <Icon size={22} />
                   </div>
 

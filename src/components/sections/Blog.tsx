@@ -17,11 +17,15 @@ export default function Blog() {
           {blogPosts.map((post, i) => (
             <Reveal key={post.id} delay={(i % 3) * 100}>
               <article className="card group flex h-full flex-col overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:border-accent-400/30">
-                <div
-                  className={`h-40 w-full bg-gradient-to-br ${post.gradient} opacity-80 transition-opacity duration-300 group-hover:opacity-100`}
-                  role="img"
-                  aria-label={`${post.category} illustration`}
-                />
+                <div className="relative h-40 w-full overflow-hidden">
+                  <img
+                    src={post.image}
+                    alt={`${post.category} illustration`}
+                    loading="lazy"
+                    className="h-full w-full object-cover opacity-90 transition-transform duration-500 group-hover:scale-105 group-hover:opacity-100"
+                  />
+                  <div className={`absolute inset-0 bg-gradient-to-t ${post.gradient} opacity-25 mix-blend-overlay`} />
+                </div>
                 <div className="flex flex-1 flex-col p-6">
                   <span className="text-xs font-semibold uppercase tracking-wider text-accent-300">
                     {post.category}

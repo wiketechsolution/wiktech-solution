@@ -30,6 +30,24 @@ export default {
           500: "#38F2B0",
           600: "#1FD494",
         },
+        rose: {
+          DEFAULT: "#FB6F92",
+          300: "#FC93AC",
+          400: "#FB6F92",
+          500: "#F2426B",
+        },
+        sky: {
+          DEFAULT: "#38BDF8",
+          300: "#7DD3FC",
+          400: "#38BDF8",
+          500: "#0EA5E9",
+        },
+        amber: {
+          DEFAULT: "#FBBF24",
+          300: "#FCD34D",
+          400: "#FBBF24",
+          500: "#F59E0B",
+        },
       },
       fontFamily: {
         sans: ["Inter", "system-ui", "sans-serif"],
