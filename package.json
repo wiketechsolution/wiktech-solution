@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite",
     "api": "node server.mjs",
+    "start": "node server.mjs",
     "build": "tsc -b && vite build",
     "preview": "vite preview",
     "lint": "tsc --noEmit"
