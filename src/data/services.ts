@@ -1,0 +1,96 @@
+import { ServiceItem } from "../types";
+
+export const services: ServiceItem[] = [
+  {
+    id: "performance-marketing",
+    icon: "Rocket",
+    title: "Performance Marketing",
+    description:
+      "Turn advertising spend into measurable business growth with highly targeted campaigns.",
+    features: [
+      "Meta Ads",
+      "Google Ads",
+      "TikTok Ads",
+      "Retargeting",
+      "Conversion optimization",
+      "Campaign analytics",
+    ],
+    cta: "Explore Performance Marketing",
+  },
+  {
+    id: "social-media-marketing",
+    icon: "Share2",
+    title: "Social Media Marketing",
+    description:
+      "Build an audience, strengthen your brand, and turn social attention into business opportunities.",
+    features: [
+      "Content strategy",
+      "Content creation",
+      "Instagram management",
+      "Facebook management",
+      "TikTok strategy",
+      "Community management",
+    ],
+    cta: "Explore Social Media",
+  },
+  {
+    id: "seo",
+    icon: "Search",
+    title: "SEO",
+    description: "Get discovered by customers actively searching for what you offer.",
+    features: [
+      "Keyword research",
+      "Technical SEO",
+      "On-page SEO",
+      "Local SEO",
+      "Content strategy",
+      "SEO reporting",
+    ],
+    cta: "Explore SEO",
+  },
+  {
+    id: "web-design-development",
+    icon: "MonitorSmartphone",
+    title: "Web Design & Development",
+    description: "High-performance websites designed to turn visitors into customers.",
+    features: [
+      "Landing pages",
+      "Business websites",
+      "E-commerce websites",
+      "Conversion optimization",
+      "Mobile optimization",
+      "Analytics integration",
+    ],
+    cta: "Explore Web Development",
+  },
+  {
+    id: "branding",
+    icon: "Sparkles",
+    title: "Branding",
+    description: "Create a brand people recognize, remember, and trust.",
+    features: [
+      "Brand strategy",
+      "Logo design",
+      "Visual identity",
+      "Brand guidelines",
+      "Social media identity",
+      "Marketing materials",
+    ],
+    cta: "Explore Branding",
+  },
+  {
+    id: "content-creative",
+    icon: "Clapperboard",
+    title: "Content & Creative",
+    description: "Creative content designed to stop the scroll and drive action.",
+    features: [
+      "Short-form videos",
+      "Reels",
+      "Ad creatives",
+      "Copywriting",
+      "Graphic design",
+      "Product content",
+    ],
+    cta: "Explore Content & Creative",
+  },
+];
