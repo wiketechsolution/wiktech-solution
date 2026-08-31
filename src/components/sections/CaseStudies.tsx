@@ -7,7 +7,9 @@ import { caseStudies } from "../../data/caseStudies";
 import { CaseStudy } from "../../types";
 
 export default function CaseStudies() {
+  const [selectedId, setSelectedId] = useState(caseStudies[0].id);
   const [active, setActive] = useState<CaseStudy | null>(null);
+  const selected = caseStudies.find((cs) => cs.id === selectedId) ?? caseStudies[0];
 
   return (
     <section id="case-studies" className="section bg-ink-950/40">
@@ -18,34 +20,51 @@ export default function CaseStudies() {
           description="A closer look at how we approach challenges across different industries."
         />
 
-        <div className="mt-16 grid grid-cols-1 gap-6 lg:grid-cols-3">
-          {caseStudies.map((cs, i) => (
-            <Reveal key={cs.id} delay={i * 100}>
+        <Reveal delay={100}>
+          <div className="mt-16 grid grid-cols-1 gap-4 lg:grid-cols-[280px_1fr] lg:gap-6">
+            <div className="flex gap-2 overflow-x-auto pb-2 lg:flex-col lg:overflow-visible lg:pb-0">
+              {caseStudies.map((cs) => (
+                <button
+                  key={cs.id}
+                  onClick={() => setSelectedId(cs.id)}
+                  className={`shrink-0 rounded-xl border px-5 py-4 text-left transition-colors duration-200 lg:shrink ${
+                    selectedId === cs.id
+                      ? "border-accent-400/50 bg-accent-500/10"
+                      : "border-white/10 bg-white/[0.02] hover:border-white/20 hover:bg-white/[0.04]"
+                  }`}
+                >
+                  <p className={`text-[11px] font-semibold uppercase tracking-wider ${selectedId === cs.id ? "text-accent-300" : "text-white/40"}`}>
+                    {cs.industry}
+                  </p>
+                  <p className="mt-1 whitespace-nowrap text-sm font-semibold text-white lg:whitespace-normal">{cs.title}</p>
+                </button>
+              ))}
+            </div>
+
+            <div key={selected.id} className="card animate-fade-up p-7 sm:p-9">
+              <span className="eyebrow w-fit">{selected.industry}</span>
+              <h3 className="mt-5 text-xl font-bold leading-snug text-white sm:text-2xl">{selected.title}</h3>
+              <p className="mt-3 max-w-2xl text-sm leading-relaxed text-white/55 sm:text-base">{selected.challenge}</p>
+
+              <div className="mt-7 grid grid-cols-3 gap-3 sm:max-w-md">
+                {selected.results.map((r) => (
+                  <div key={r.label} className="rounded-xl border border-white/10 bg-white/[0.03] px-3 py-4 text-center">
+                    <p className="text-lg font-extrabold text-mint-500 sm:text-xl">{r.value}</p>
+                    <p className="mt-1 text-[11px] leading-tight text-white/40">{r.label}</p>
+                  </div>
+                ))}
+              </div>
+
               <button
-                onClick={() => setActive(cs)}
-                className="card group flex h-full w-full flex-col p-7 text-left transition-all duration-300 hover:-translate-y-1 hover:border-accent-400/30"
+                onClick={() => setActive(selected)}
+                className="group mt-7 inline-flex items-center gap-1.5 text-sm font-semibold text-accent-300 transition-all hover:gap-2.5"
               >
-                <span className="eyebrow w-fit">{cs.industry}</span>
-                <h3 className="mt-5 text-lg font-bold leading-snug text-white">{cs.title}</h3>
-                <p className="mt-2.5 text-sm leading-relaxed text-white/55">{cs.challenge}</p>
-
-                <div className="mt-6 grid grid-cols-3 gap-2">
-                  {cs.results.map((r) => (
-                    <div key={r.label} className="rounded-lg border border-white/10 bg-white/[0.03] px-2 py-3 text-center">
-                      <p className="text-sm font-extrabold text-mint-500">{r.value}</p>
-                      <p className="mt-1 text-[10px] leading-tight text-white/40">{r.label}</p>
-                    </div>
-                  ))}
-                </div>
-
-                <span className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-accent-300 transition-all group-hover:gap-2.5">
-                  View Case Study
-                  <ArrowUpRight size={15} />
-                </span>
+                View Full Case Study
+                <ArrowUpRight size={15} />
               </button>
-            </Reveal>
-          ))}
-        </div>
+            </div>
+          </div>
+        </Reveal>
       </div>
 
       <Modal open={!!active} onClose={() => setActive(null)} labelledBy="case-study-title">

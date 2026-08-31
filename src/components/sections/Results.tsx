@@ -20,18 +20,18 @@ export default function Results() {
           description="A snapshot of the outcomes our strategies are built to deliver."
         />
 
-        <div className="mt-16 grid grid-cols-2 gap-6 sm:grid-cols-3 lg:grid-cols-5">
-          {stats.map((s, i) => (
-            <Reveal key={s.label} delay={i * 90}>
-              <div className="card px-5 py-8 text-center">
-                <p className="text-3xl font-extrabold text-gradient sm:text-4xl">
+        <Reveal delay={100}>
+          <div className="mt-16 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-white/10 bg-white/10 sm:grid-cols-3 lg:grid-cols-5">
+            {stats.map((s) => (
+              <div key={s.label} className="bg-ink-900 px-5 py-10 text-center transition-colors duration-300 hover:bg-white/[0.03]">
+                <p className="text-4xl font-extrabold tracking-tight text-gradient sm:text-5xl">
                   <Counter target={s.target} prefix={s.prefix} suffix={s.suffix} decimals={s.decimals ?? 0} />
                 </p>
-                <p className="mt-2 text-xs font-medium text-white/50 sm:text-sm">{s.label}</p>
+                <p className="mt-3 text-xs font-medium text-white/50 sm:text-sm">{s.label}</p>
               </div>
-            </Reveal>
-          ))}
-        </div>
+            ))}
+          </div>
+        </Reveal>
 
         <Reveal delay={300}>
           <p className="mx-auto mt-8 max-w-2xl text-center text-xs text-white/35">
