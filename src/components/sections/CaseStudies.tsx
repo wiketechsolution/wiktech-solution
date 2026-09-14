@@ -3,22 +3,30 @@ import { ArrowUpRight, TrendingUp } from "lucide-react";
 import SectionHeader from "../ui/Section";
 import Reveal from "../ui/Reveal";
 import Modal from "../ui/Modal";
+import SectionPhotoBg from "../ui/SectionPhotoBg";
 import { caseStudies } from "../../data/caseStudies";
 import { CaseStudy } from "../../types";
 
-export default function CaseStudies() {
+export default function CaseStudies({ hideHeader = false }: { hideHeader?: boolean } = {}) {
   const [selectedId, setSelectedId] = useState(caseStudies[0].id);
   const [active, setActive] = useState<CaseStudy | null>(null);
   const selected = caseStudies.find((cs) => cs.id === selectedId) ?? caseStudies[0];
 
   return (
-    <section id="case-studies" className="section bg-ink-950/40">
-      <div className="container-px mx-auto max-w-8xl">
-        <SectionHeader
-          eyebrow="Case Studies"
-          title="Real strategies. Real growth."
-          description="A closer look at how we approach challenges across different industries."
-        />
+    <section id="case-studies" className="section bg-navy">
+      <SectionPhotoBg src="/backgrounds/process.jpg" />
+      <div className="container-px relative z-10 mx-auto max-w-8xl">
+                  {/* Keeps the page outline intact when the visible header is
+              suppressed — without it the cards below jump from h1 to h3. */}
+          {hideHeader && <h2 className="sr-only">Case Studies</h2>}
+
+{!hideHeader && (
+          <SectionHeader
+            eyebrow="Case Studies"
+            title="Real strategies. Real growth."
+            description="A closer look at how we approach challenges across different industries."
+          />
+        )}
 
         <Reveal delay={100}>
           <div className="mt-16 grid grid-cols-1 gap-4 lg:grid-cols-[280px_1fr] lg:gap-6">
@@ -29,11 +37,11 @@ export default function CaseStudies() {
                   onClick={() => setSelectedId(cs.id)}
                   className={`shrink-0 rounded-xl border px-5 py-4 text-left transition-colors duration-200 lg:shrink ${
                     selectedId === cs.id
-                      ? "border-accent-400/50 bg-accent-500/10"
-                      : "border-white/10 bg-white/[0.02] hover:border-white/20 hover:bg-white/[0.04]"
+                      ? "border-primary/50 bg-navy-2"
+                      : "border-white/10 bg-navy hover:border-white/10 hover:bg-navy"
                   }`}
                 >
-                  <p className={`text-[11px] font-semibold uppercase tracking-wider ${selectedId === cs.id ? "text-accent-300" : "text-white/40"}`}>
+                  <p className={`text-[11px] font-semibold uppercase tracking-wider ${selectedId === cs.id ? "text-primary" : "text-ondark"}`}>
                     {cs.industry}
                   </p>
                   <p className="mt-1 whitespace-nowrap text-sm font-semibold text-white lg:whitespace-normal">{cs.title}</p>
@@ -44,20 +52,20 @@ export default function CaseStudies() {
             <div key={selected.id} className="card animate-fade-up p-7 sm:p-9">
               <span className="eyebrow w-fit">{selected.industry}</span>
               <h3 className="mt-5 text-xl font-bold leading-snug text-white sm:text-2xl">{selected.title}</h3>
-              <p className="mt-3 max-w-2xl text-sm leading-relaxed text-white/55 sm:text-base">{selected.challenge}</p>
+              <p className="mt-3 max-w-2xl text-sm leading-relaxed text-ondark sm:text-base">{selected.challenge}</p>
 
               <div className="mt-7 grid grid-cols-3 gap-3 sm:max-w-md">
                 {selected.results.map((r) => (
-                  <div key={r.label} className="rounded-xl border border-white/10 bg-white/[0.03] px-3 py-4 text-center">
-                    <p className="text-lg font-extrabold text-mint-500 sm:text-xl">{r.value}</p>
-                    <p className="mt-1 text-[11px] leading-tight text-white/40">{r.label}</p>
+                  <div key={r.label} className="rounded-xl border border-white/10 bg-navy px-3 py-4 text-center">
+                    <p className="text-lg font-extrabold text-primary sm:text-xl">{r.value}</p>
+                    <p className="mt-1 text-[11px] leading-tight text-ondark">{r.label}</p>
                   </div>
                 ))}
               </div>
 
               <button
                 onClick={() => setActive(selected)}
-                className="group mt-7 inline-flex items-center gap-1.5 text-sm font-semibold text-accent-300 transition-all hover:gap-2.5"
+                className="group mt-7 inline-flex items-center gap-1.5 text-sm font-semibold text-primary transition-all hover:gap-2.5"
               >
                 View Full Case Study
                 <ArrowUpRight size={15} />
@@ -77,26 +85,26 @@ export default function CaseStudies() {
 
             <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2">
               <div>
-                <p className="text-xs font-semibold uppercase tracking-widest text-white/40">Challenge</p>
-                <p className="mt-2 text-sm leading-relaxed text-white/70">{active.challenge}</p>
+                <p className="text-xs font-semibold uppercase tracking-widest text-ondark">Challenge</p>
+                <p className="mt-2 text-sm leading-relaxed text-ondark">{active.challenge}</p>
               </div>
               <div>
-                <p className="text-xs font-semibold uppercase tracking-widest text-white/40">Objective</p>
-                <p className="mt-2 text-sm leading-relaxed text-white/70">{active.objective}</p>
+                <p className="text-xs font-semibold uppercase tracking-widest text-ondark">Objective</p>
+                <p className="mt-2 text-sm leading-relaxed text-ondark">{active.objective}</p>
               </div>
             </div>
 
             <div className="mt-6">
-              <p className="text-xs font-semibold uppercase tracking-widest text-white/40">Strategy</p>
-              <p className="mt-2 text-sm leading-relaxed text-white/70">{active.strategy}</p>
+              <p className="text-xs font-semibold uppercase tracking-widest text-ondark">Strategy</p>
+              <p className="mt-2 text-sm leading-relaxed text-ondark">{active.strategy}</p>
             </div>
 
             <div className="mt-6">
-              <p className="text-xs font-semibold uppercase tracking-widest text-white/40">Execution</p>
+              <p className="text-xs font-semibold uppercase tracking-widest text-ondark">Execution</p>
               <ul className="mt-3 space-y-2">
                 {active.execution.map((e) => (
-                  <li key={e} className="flex items-start gap-2.5 text-sm text-white/70">
-                    <TrendingUp size={14} className="mt-1 shrink-0 text-accent-300" />
+                  <li key={e} className="flex items-start gap-2.5 text-sm text-ondark">
+                    <TrendingUp size={14} className="mt-1 shrink-0 text-primary" />
                     {e}
                   </li>
                 ))}
@@ -104,12 +112,12 @@ export default function CaseStudies() {
             </div>
 
             <div className="mt-6">
-              <p className="text-xs font-semibold uppercase tracking-widest text-white/40">Results</p>
+              <p className="text-xs font-semibold uppercase tracking-widest text-ondark">Results</p>
               <div className="mt-3 grid grid-cols-3 gap-3">
                 {active.results.map((r) => (
-                  <div key={r.label} className="rounded-xl border border-mint-500/20 bg-mint-500/[0.06] px-3 py-4 text-center">
-                    <p className="text-lg font-extrabold text-mint-500">{r.value}</p>
-                    <p className="mt-1 text-[11px] leading-tight text-white/50">{r.label}</p>
+                  <div key={r.label} className="rounded-xl border border-primary/25 bg-primary0/[0.06] px-3 py-4 text-center">
+                    <p className="text-lg font-extrabold text-primary">{r.value}</p>
+                    <p className="mt-1 text-[11px] leading-tight text-ondark">{r.label}</p>
                   </div>
                 ))}
               </div>
@@ -117,18 +125,18 @@ export default function CaseStudies() {
 
             <div className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2">
               <div>
-                <p className="text-xs font-semibold uppercase tracking-widest text-white/40">Analytics</p>
-                <p className="mt-2 text-sm leading-relaxed text-white/70">{active.analytics}</p>
+                <p className="text-xs font-semibold uppercase tracking-widest text-ondark">Analytics</p>
+                <p className="mt-2 text-sm leading-relaxed text-ondark">{active.analytics}</p>
               </div>
               <div>
-                <p className="text-xs font-semibold uppercase tracking-widest text-white/40">Key Lessons</p>
-                <p className="mt-2 text-sm leading-relaxed text-white/70">{active.lessons}</p>
+                <p className="text-xs font-semibold uppercase tracking-widest text-ondark">Key Lessons</p>
+                <p className="mt-2 text-sm leading-relaxed text-ondark">{active.lessons}</p>
               </div>
             </div>
 
             <div className="mt-8 flex flex-wrap gap-2">
               {active.tags.map((t) => (
-                <span key={t} className="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs text-white/60">
+                <span key={t} className="rounded-full border border-white/10 bg-navy-2 px-3 py-1 text-xs text-ondark">
                   {t}
                 </span>
               ))}

@@ -1,10 +1,12 @@
-import { FormEvent, ReactNode, useState } from "react";
+import { FormEvent, useState } from "react";
 import { CheckCircle2, Loader2 } from "lucide-react";
 import SectionHeader from "../ui/Section";
 import Reveal from "../ui/Reveal";
+import Field from "../ui/Field";
 import { isRequired, isValidEmail, isValidPhone, isValidUrl } from "../../lib/validation";
 import { AuditRequest, SubmitState } from "../../types";
 import { submitToApi } from "../../lib/api";
+import { focusFirstInvalid } from "../../lib/formA11y";
 
 const businessTypes = [
   "E-commerce",
@@ -34,16 +36,19 @@ const initialForm: FormState = {
   biggestChallenge: "",
 };
 
-export default function MarketingAudit() {
+export default function MarketingAudit({ hideHeader = false }: { hideHeader?: boolean } = {}) {
   const [form, setForm] = useState<FormState>(initialForm);
   const [errors, setErrors] = useState<Partial<Record<keyof FormState, string>>>({});
   const [status, setStatus] = useState<SubmitState>("idle");
 
   function update<K extends keyof FormState>(key: K, value: FormState[K]) {
     setForm((prev) => ({ ...prev, [key]: value }));
+    // Clear this field's message as soon as it is edited, so `aria-invalid`
+    // and the error text disappear together rather than lingering until submit.
+    setErrors((prev) => (prev[key] ? { ...prev, [key]: undefined } : prev));
   }
 
-  function validate(): boolean {
+  function collectErrors() {
     const next: Partial<Record<keyof FormState, string>> = {};
     if (!isRequired(form.fullName)) next.fullName = "Please enter your full name.";
     if (!isRequired(form.businessName)) next.businessName = "Please enter your business name.";
@@ -53,13 +58,17 @@ export default function MarketingAudit() {
     if (!isRequired(form.businessType)) next.businessType = "Please select a business type.";
     if (!isRequired(form.monthlyBudget)) next.monthlyBudget = "Please select a budget range.";
     if (!isRequired(form.biggestChallenge)) next.biggestChallenge = "Tell us your biggest challenge.";
-    setErrors(next);
-    return Object.keys(next).length === 0;
+    return next;
   }
 
   async function handleSubmit(e: FormEvent) {
     e.preventDefault();
-    if (!validate()) return;
+    const failures = collectErrors();
+    setErrors(failures);
+    if (Object.keys(failures).length > 0) {
+      focusFirstInvalid(e.currentTarget as HTMLFormElement, failures);
+      return;
+    }
 
     setStatus("submitting");
     const payload: AuditRequest = { ...form, submissionDate: new Date().toISOString() };
@@ -74,21 +83,29 @@ export default function MarketingAudit() {
   }
 
   return (
-    <section id="audit" className="section bg-ink-950/40">
+    <section id="audit" className="section bg-navy-2">
       <div className="container-px mx-auto max-w-8xl">
-        <SectionHeader
-          eyebrow="Free Audit"
-          title="Get your free marketing growth audit."
-          description="We'll review your website, social media presence, advertising strategy, SEO visibility, and conversion journey — and show you where you're leaving growth on the table."
-        />
+                  {/* Keeps the page outline intact when the visible header is
+              suppressed — without it the cards below jump from h1 to h3. */}
+          {hideHeader && <h2 className="sr-only">Free Audit</h2>}
+
+{!hideHeader && (
+          <SectionHeader
+            eyebrow="Free Audit"
+            title="Get your free marketing growth audit."
+            description="We'll review your website, social media presence, advertising strategy, SEO visibility, and conversion journey — and show you where you're leaving growth on the table."
+          />
+        )}
 
         <Reveal delay={120}>
-          <div className="card mx-auto mt-14 max-w-3xl p-8 sm:p-10">
+          {/* A live region that persists across the swap, so both the success
+              panel and the failure notice are announced when they appear. */}
+          <div className="card mx-auto mt-14 max-w-3xl p-8 sm:p-10" aria-live="polite">
             {status === "success" ? (
               <div className="flex flex-col items-center py-8 text-center">
-                <CheckCircle2 size={48} className="text-mint-500" />
+                <CheckCircle2 size={48} className="text-primary" />
                 <h3 className="mt-5 text-xl font-bold text-white">Your audit request is in.</h3>
-                <p className="mt-2 max-w-sm text-sm text-white/60">
+                <p className="mt-2 max-w-sm text-sm text-ondark">
                   A strategist will review your details and reach out within 1 business day with your
                   growth audit findings.
                 </p>
@@ -105,7 +122,7 @@ export default function MarketingAudit() {
                 )}
                 <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                   <Field label="Full Name" error={errors.fullName}>
-                    <input
+                    <input name="fullName"
                       className="field"
                       value={form.fullName}
                       onChange={(e) => update("fullName", e.target.value)}
@@ -113,7 +130,7 @@ export default function MarketingAudit() {
                     />
                   </Field>
                   <Field label="Business Name" error={errors.businessName}>
-                    <input
+                    <input name="businessName"
                       className="field"
                       value={form.businessName}
                       onChange={(e) => update("businessName", e.target.value)}
@@ -121,7 +138,7 @@ export default function MarketingAudit() {
                     />
                   </Field>
                   <Field label="Email" error={errors.email}>
-                    <input
+                    <input name="email"
                       type="email"
                       className="field"
                       value={form.email}
@@ -130,7 +147,7 @@ export default function MarketingAudit() {
                     />
                   </Field>
                   <Field label="WhatsApp Number" error={errors.whatsapp}>
-                    <input
+                    <input name="whatsapp"
                       className="field"
                       value={form.whatsapp}
                       onChange={(e) => update("whatsapp", e.target.value)}
@@ -138,7 +155,7 @@ export default function MarketingAudit() {
                     />
                   </Field>
                   <Field label="Website URL" error={errors.websiteUrl}>
-                    <input
+                    <input name="websiteUrl"
                       className="field"
                       value={form.websiteUrl}
                       onChange={(e) => update("websiteUrl", e.target.value)}
@@ -146,7 +163,7 @@ export default function MarketingAudit() {
                     />
                   </Field>
                   <Field label="Business Type" error={errors.businessType}>
-                    <select
+                    <select name="businessType"
                       className="field"
                       value={form.businessType}
                       onChange={(e) => update("businessType", e.target.value)}
@@ -160,7 +177,7 @@ export default function MarketingAudit() {
                     </select>
                   </Field>
                   <Field label="Monthly Marketing Budget" error={errors.monthlyBudget}>
-                    <select
+                    <select name="monthlyBudget"
                       className="field"
                       value={form.monthlyBudget}
                       onChange={(e) => update("monthlyBudget", e.target.value)}
@@ -174,7 +191,7 @@ export default function MarketingAudit() {
                     </select>
                   </Field>
                   <Field label="Biggest Marketing Challenge" error={errors.biggestChallenge} className="sm:col-span-2">
-                    <textarea
+                    <textarea name="biggestChallenge"
                       className="field min-h-[100px] resize-none"
                       value={form.biggestChallenge}
                       onChange={(e) => update("biggestChallenge", e.target.value)}
@@ -202,22 +219,3 @@ export default function MarketingAudit() {
   );
 }
 
-function Field({
-  label,
-  error,
-  children,
-  className = "",
-}: {
-  label: string;
-  error?: string;
-  children: ReactNode;
-  className?: string;
-}) {
-  return (
-    <div className={className}>
-      <label className="field-label">{label}</label>
-      {children}
-      {error && <p className="field-error">{error}</p>}
-    </div>
-  );
-}

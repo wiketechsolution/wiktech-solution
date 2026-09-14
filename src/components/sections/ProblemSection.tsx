@@ -16,7 +16,7 @@ const after = ["Data-driven strategy", "Targeted traffic", "Qualified leads", "M
 
 export default function ProblemSection() {
   return (
-    <section className="section">
+    <section className="section bg-navy">
       <div className="container-px mx-auto max-w-8xl">
         <SectionHeader
           eyebrow="The Problem"
@@ -27,8 +27,8 @@ export default function ProblemSection() {
         <div className="mx-auto mt-12 grid max-w-4xl grid-cols-1 gap-3 sm:grid-cols-2">
           {problems.map((p, i) => (
             <Reveal key={p} delay={i * 60}>
-              <div className="flex items-center gap-3 rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3.5 text-sm text-white/65">
-                <X size={16} className="shrink-0 text-rose-400/80" />
+              <div className="flex items-center gap-3 rounded-xl border border-white/10 bg-navy px-4 py-3.5 text-sm text-ondark">
+                <X size={16} className="shrink-0 text-rose-500/80" />
                 {p}
               </div>
             </Reveal>
@@ -44,11 +44,11 @@ export default function ProblemSection() {
         <div className="mx-auto mt-12 grid max-w-4xl grid-cols-1 gap-6 sm:grid-cols-2">
           <Reveal delay={80}>
             <div className="card h-full border-rose-500/15 bg-rose-500/[0.04] p-7">
-              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-rose-400/80">Before</p>
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-rose-500/80">Before</p>
               <ul className="mt-5 space-y-4">
                 {before.map((b) => (
-                  <li key={b} className="flex items-center gap-3 text-sm text-white/60">
-                    <X size={16} className="shrink-0 text-rose-400/70" />
+                  <li key={b} className="flex items-center gap-3 text-sm text-ondark">
+                    <X size={16} className="shrink-0 text-rose-500/70" />
                     {b}
                   </li>
                 ))}
@@ -57,12 +57,12 @@ export default function ProblemSection() {
           </Reveal>
 
           <Reveal delay={160}>
-            <div className="card h-full border-mint-500/20 bg-mint-500/[0.04] p-7">
-              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-mint-500">After</p>
+            <div className="card h-full border-primary/25 bg-primary0/[0.04] p-7">
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-primary">After</p>
               <ul className="mt-5 space-y-4">
                 {after.map((a) => (
-                  <li key={a} className="flex items-center gap-3 text-sm text-white/80">
-                    <Check size={16} className="shrink-0 text-mint-500" />
+                  <li key={a} className="flex items-center gap-3 text-sm text-ondark">
+                    <Check size={16} className="shrink-0 text-primary" />
                     {a}
                   </li>
                 ))}

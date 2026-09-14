@@ -1,11 +1,14 @@
-import { FormEvent, useMemo, useState } from "react";
+import Seo from "../components/ui/Seo";
+import { FormEvent, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowLeft, ArrowRight, CalendarDays, Check, CheckCircle2, Clock, Loader2 } from "lucide-react";
 import Reveal from "../components/ui/Reveal";
+import Field from "../components/ui/Field";
 import { isRequired, isValidEmail, isValidPhone } from "../lib/validation";
 import { Booking, SubmitState } from "../types";
 import { services } from "../data/services";
 import { submitToApi } from "../lib/api";
+import { focusFirstInvalid } from "../lib/formA11y";
 
 const timeSlots = [
   "9:00 AM", "10:00 AM", "11:00 AM", "12:00 PM",
@@ -42,9 +45,13 @@ export default function BookingPage() {
 
   function update<K extends keyof FormState>(key: K, value: FormState[K]) {
     setForm((prev) => ({ ...prev, [key]: value }));
+    // Drop this field's message as soon as it is edited.
+    setErrors((prev) => (prev[key] ? { ...prev, [key]: undefined } : prev));
   }
 
-  function validateStep(current: number): boolean {
+  const formRef = useRef<HTMLFormElement>(null);
+
+  function validateStep(current: number) {
     const next: Partial<Record<keyof FormState, string>> = {};
     if (current === 0 && !isRequired(form.service)) next.service = "Please select a service.";
     if (current === 1 && !isRequired(form.date)) next.date = "Please select a preferred date.";
@@ -55,11 +62,17 @@ export default function BookingPage() {
       if (!isValidPhone(form.phone)) next.phone = "Please enter a valid phone number.";
     }
     setErrors(next);
-    return Object.keys(next).length === 0;
+    return next;
   }
 
   function goNext() {
-    if (!validateStep(step)) return;
+    const failures = validateStep(step);
+    if (Object.keys(failures).length > 0) {
+      // Send the user to the control that blocked them, rather than leaving
+      // focus on a Next button that appears to have done nothing.
+      focusFirstInvalid(formRef.current, failures);
+      return;
+    }
     setStep((s) => Math.min(s + 1, steps.length - 1));
   }
 
@@ -84,11 +97,17 @@ export default function BookingPage() {
   if (status === "success") {
     return (
       <main className="section min-h-[70vh]">
+      <Seo
+        title="Book a Strategy Call"
+        description="Pick a time for a free strategy call with the WikTech Solution team."
+        path="/booking"
+      />
+
         <div className="container-px mx-auto max-w-lg text-center">
           <Reveal>
-            <CheckCircle2 size={56} className="mx-auto text-mint-500" />
+            <CheckCircle2 size={56} className="mx-auto text-primary" />
             <h1 className="mt-6 text-3xl font-extrabold text-white">Your call is booked.</h1>
-            <p className="mt-3 text-white/60">
+            <p className="mt-3 text-ondark">
               We've reserved <span className="text-white">{form.time}</span> on{" "}
               <span className="text-white">{form.date}</span> for a{" "}
               <span className="text-white">{form.service}</span> strategy call. A confirmation will be
@@ -105,13 +124,18 @@ export default function BookingPage() {
 
   return (
     <main className="section min-h-[80vh]">
+      <Seo
+        title="Book a Strategy Call"
+        description="Pick a time for a free strategy call with the WikTech Solution team."
+        path="/booking"
+      />
       <div className="container-px mx-auto max-w-2xl">
         <Reveal>
           <span className="eyebrow">Book a Strategy Call</span>
           <h1 className="mt-5 text-3xl font-extrabold sm:text-4xl">
             Let's plan your <span className="text-gradient">next growth move.</span>
           </h1>
-          <p className="mt-3 text-white/55">
+          <p className="mt-3 text-ondark">
             A free, no-obligation call with a WikTech Solution strategist to map out where the opportunity is.
           </p>
         </Reveal>
@@ -124,20 +148,20 @@ export default function BookingPage() {
                   <span
                     className={`flex h-8 w-8 items-center justify-center rounded-full text-xs font-bold transition-colors ${
                       i < step
-                        ? "bg-mint-500 text-ink-950"
+                        ? "bg-primary text-navy"
                         : i === step
-                        ? "bg-accent-500 text-white"
-                        : "border border-white/15 text-white/40"
+                        ? "bg-primary text-navy"
+                        : "border border-white/10 text-ondark"
                     }`}
                   >
                     {i < step ? <Check size={14} /> : i + 1}
                   </span>
-                  <span className={`hidden text-[11px] sm:block ${i === step ? "text-white" : "text-white/40"}`}>
+                  <span className={`hidden text-[11px] sm:block ${i === step ? "text-white" : "text-ondark"}`}>
                     {label}
                   </span>
                 </div>
                 {i < steps.length - 1 && (
-                  <span className={`mx-2 h-px flex-1 ${i < step ? "bg-mint-500" : "bg-white/10"}`} />
+                  <span className={`mx-2 h-px flex-1 ${i < step ? "bg-primary" : "bg-navy-2"}`} />
                 )}
               </li>
             ))}
@@ -145,7 +169,9 @@ export default function BookingPage() {
         </Reveal>
 
         <Reveal delay={150}>
-          <form onSubmit={handleConfirm} className="card mt-8 p-8" noValidate>
+          {/* Polite live region: the failure notice and the confirmation that
+              replaces this panel are both announced when they appear. */}
+          <form ref={formRef} onSubmit={handleConfirm} className="card mt-8 p-8" noValidate aria-live="polite">
             {status === "error" && (
               <p role="alert" className="mb-5 rounded-lg border border-red-400/30 bg-red-400/10 px-4 py-3 text-sm text-red-200">
                 We couldn't confirm your booking. Please try again or contact us directly.
@@ -160,8 +186,8 @@ export default function BookingPage() {
                       key={title}
                       className={`flex cursor-pointer items-center gap-3 rounded-xl border px-4 py-3.5 text-sm transition-colors ${
                         form.service === title
-                          ? "border-accent-400/60 bg-accent-500/10 text-white"
-                          : "border-white/10 bg-white/[0.03] text-white/65 hover:border-white/20"
+                          ? "border-primary/60 bg-navy-2 text-white"
+                          : "border-white/10 bg-navy text-ondark hover:border-white/10"
                       }`}
                     >
                       <input
@@ -171,12 +197,18 @@ export default function BookingPage() {
                         checked={form.service === title}
                         onChange={(e) => update("service", e.target.value)}
                         className="sr-only"
+                        aria-invalid={errors.service ? true : undefined}
+                        aria-describedby={errors.service ? "booking-service-error" : undefined}
                       />
                       {title}
                     </label>
                   ))}
                 </div>
-                {errors.service && <p className="field-error">{errors.service}</p>}
+                {errors.service && (
+                  <p id="booking-service-error" className="field-error">
+                    {errors.service}
+                  </p>
+                )}
               </fieldset>
             )}
 
@@ -188,14 +220,21 @@ export default function BookingPage() {
                 </label>
                 <input
                   id="booking-date"
+                  name="date"
                   type="date"
                   className="field"
                   min={min}
                   value={form.date}
                   onChange={(e) => update("date", e.target.value)}
+                  aria-invalid={errors.date ? true : undefined}
+                  aria-describedby={errors.date ? "booking-date-error" : undefined}
                 />
-                {errors.date && <p className="field-error">{errors.date}</p>}
-                <p className="mt-3 text-xs text-white/40">
+                {errors.date && (
+                  <p id="booking-date-error" className="field-error">
+                    {errors.date}
+                  </p>
+                )}
+                <p className="mt-3 text-xs text-ondark">
                   Ready to connect to a live calendar (Calendly / Google Calendar) for real-time availability.
                 </p>
               </div>
@@ -213,8 +252,8 @@ export default function BookingPage() {
                       key={slot}
                       className={`cursor-pointer rounded-xl border px-2 py-2.5 text-center text-xs font-medium transition-colors sm:text-sm ${
                         form.time === slot
-                          ? "border-accent-400/60 bg-accent-500/10 text-white"
-                          : "border-white/10 bg-white/[0.03] text-white/60 hover:border-white/20"
+                          ? "border-primary/60 bg-navy-2 text-white"
+                          : "border-white/10 bg-navy text-ondark hover:border-white/10"
                       }`}
                     >
                       <input
@@ -224,41 +263,41 @@ export default function BookingPage() {
                         checked={form.time === slot}
                         onChange={(e) => update("time", e.target.value)}
                         className="sr-only"
+                        aria-invalid={errors.time ? true : undefined}
+                        aria-describedby={errors.time ? "booking-time-error" : undefined}
                       />
                       {slot}
                     </label>
                   ))}
                 </div>
-                {errors.time && <p className="field-error">{errors.time}</p>}
+                {errors.time && (
+                  <p id="booking-time-error" className="field-error">
+                    {errors.time}
+                  </p>
+                )}
               </fieldset>
             )}
 
             {step === 3 && (
               <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
-                <div>
-                  <label className="field-label">Full Name</label>
-                  <input className="field" value={form.name} onChange={(e) => update("name", e.target.value)} placeholder="Your name" />
-                  {errors.name && <p className="field-error">{errors.name}</p>}
-                </div>
-                <div>
-                  <label className="field-label">Email</label>
-                  <input type="email" className="field" value={form.email} onChange={(e) => update("email", e.target.value)} placeholder="you@business.com" />
-                  {errors.email && <p className="field-error">{errors.email}</p>}
-                </div>
-                <div>
-                  <label className="field-label">Phone</label>
-                  <input className="field" value={form.phone} onChange={(e) => update("phone", e.target.value)} placeholder="+92 300 1234567" />
-                  {errors.phone && <p className="field-error">{errors.phone}</p>}
-                </div>
-                <div className="sm:col-span-2">
-                  <label className="field-label">Notes (optional)</label>
+                <Field label="Full Name" error={errors.name}>
+                  <input name="name" className="field" value={form.name} onChange={(e) => update("name", e.target.value)} placeholder="Your name" />
+                </Field>
+                <Field label="Email" error={errors.email}>
+                  <input type="email" name="email" className="field" value={form.email} onChange={(e) => update("email", e.target.value)} placeholder="you@business.com" />
+                </Field>
+                <Field label="Phone" error={errors.phone}>
+                  <input name="phone" className="field" value={form.phone} onChange={(e) => update("phone", e.target.value)} placeholder="+92 300 1234567" />
+                </Field>
+                <Field label="Notes (optional)" className="sm:col-span-2">
                   <textarea
+                    name="notes"
                     className="field min-h-[90px] resize-none"
                     value={form.notes}
                     onChange={(e) => update("notes", e.target.value)}
                     placeholder="Anything you'd like us to know before the call"
                   />
-                </div>
+                </Field>
               </div>
             )}
 
@@ -314,7 +353,7 @@ export default function BookingPage() {
 function SummaryRow({ label, value }: { label: string; value: string }) {
   return (
     <div className="flex items-center justify-between border-b border-white/10 pb-3">
-      <dt className="text-white/45">{label}</dt>
+      <dt className="text-ondark">{label}</dt>
       <dd className="font-medium text-white">{value || "—"}</dd>
     </div>
   );

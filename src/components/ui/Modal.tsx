@@ -34,7 +34,7 @@ export default function Modal({ open, onClose, children, labelledBy }: ModalProp
   return createPortal(
     <div className="fixed inset-0 z-[100] flex items-start justify-center overflow-y-auto p-4 py-10 sm:p-6 sm:py-16">
       <div
-        className="fixed inset-0 bg-ink-950/85 backdrop-blur-sm animate-[fade-up_0.3s_ease-out]"
+        className="fixed inset-0 bg-navy-2 backdrop-blur-sm animate-[fade-up_0.3s_ease-out]"
         onClick={onClose}
         aria-hidden="true"
       />
@@ -44,12 +44,12 @@ export default function Modal({ open, onClose, children, labelledBy }: ModalProp
         aria-modal="true"
         aria-labelledby={labelledBy}
         tabIndex={-1}
-        className="card relative z-10 w-full max-w-2xl overflow-hidden bg-ink-800 p-0 outline-none"
+        className="card relative z-10 w-full max-w-2xl overflow-hidden bg-navy p-0 outline-none"
       >
         <button
           onClick={onClose}
           aria-label="Close dialog"
-          className="absolute right-4 top-4 z-20 rounded-full border border-white/10 bg-white/5 p-2 text-white/70 transition-colors hover:bg-white/10 hover:text-white"
+          className="absolute right-4 top-4 z-20 rounded-full border border-white/10 bg-navy-2 p-2 text-ondark transition-colors hover:bg-navy-2 hover:text-white"
         >
           <X size={18} />
         </button>

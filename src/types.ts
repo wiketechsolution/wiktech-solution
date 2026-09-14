@@ -78,6 +78,7 @@ export interface ServiceItem {
   features: string[];
   icon: string;
   cta: string;
+  image: string;
 }
 
 export interface PricingPlan {
@@ -100,3 +101,15 @@ export interface BlogPost {
 }
 
 export type SubmitState = "idle" | "submitting" | "success" | "error";
+
+export interface NavLink {
+  label: string;
+  href: string;
+}
+
+/** A top-bar entry: either a direct link, or a group that opens a dropdown. */
+export interface NavItem {
+  label: string;
+  href?: string;
+  children?: NavLink[];
+}

@@ -7,7 +7,7 @@ export const blogPosts: BlogPost[] = [
     category: "Paid Advertising",
     description: "The strategic mistakes businesses make before spending a single rupee on ads.",
     readingTime: "6 min read",
-    gradient: "from-accent-600 via-accent-500 to-mint-500",
+    gradient: "from-primary-strong via-primary to-secondary",
     image: "/blog/b1.jpg",
   },
   {
@@ -16,7 +16,7 @@ export const blogPosts: BlogPost[] = [
     category: "SEO",
     description: "A practical breakdown of what's driving local search visibility this year.",
     readingTime: "8 min read",
-    gradient: "from-mint-500 via-accent-400 to-accent-700",
+    gradient: "from-secondary via-primary to-primary-strong",
     image: "/blog/b2.jpg",
   },
   {
@@ -25,7 +25,7 @@ export const blogPosts: BlogPost[] = [
     category: "AI Marketing",
     description: "Where AI genuinely speeds up creative work — and where it still falls short.",
     readingTime: "5 min read",
-    gradient: "from-accent-500 via-accent-700 to-ink-700",
+    gradient: "from-primary via-primary-strong to-navy-2",
     image: "/blog/b3.jpg",
   },
   {
@@ -34,7 +34,7 @@ export const blogPosts: BlogPost[] = [
     category: "Conversion Optimization",
     description: "Section-by-section breakdown of what turns visitors into customers.",
     readingTime: "7 min read",
-    gradient: "from-mint-400 via-mint-600 to-accent-600",
+    gradient: "from-secondary via-secondary to-primary-strong",
     image: "/blog/b4.jpg",
   },
   {
@@ -43,7 +43,7 @@ export const blogPosts: BlogPost[] = [
     category: "Branding",
     description: "How to design a visual identity that's distinct, not just decorative.",
     readingTime: "6 min read",
-    gradient: "from-accent-700 via-accent-500 to-mint-400",
+    gradient: "from-primary-strong via-primary to-secondary",
     image: "/blog/b5.jpg",
   },
   {
@@ -52,7 +52,7 @@ export const blogPosts: BlogPost[] = [
     category: "E-commerce",
     description: "A three-stage retargeting framework we use across e-commerce accounts.",
     readingTime: "9 min read",
-    gradient: "from-ink-600 via-accent-600 to-mint-500",
+    gradient: "from-navy-2 via-primary-strong to-secondary",
     image: "/blog/b6.jpg",
   },
 ];

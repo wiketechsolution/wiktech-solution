@@ -7,7 +7,7 @@ export default function StarRating({ rating }: { rating: number }) {
         <Star
           key={i}
           size={16}
-          className={i < rating ? "fill-mint-500 text-mint-500" : "fill-white/10 text-white/10"}
+          className={i < rating ? "fill-primary text-primary" : "fill-white/15 text-ondark"}
         />
       ))}
     </div>

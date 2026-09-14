@@ -1,6 +1,7 @@
 import { Search, Compass, Rocket, LineChart } from "lucide-react";
 import SectionHeader from "../ui/Section";
 import Reveal from "../ui/Reveal";
+import SectionPhotoBg from "../ui/SectionPhotoBg";
 
 const steps = [
   {
@@ -32,11 +33,18 @@ const steps = [
   },
 ];
 
-export default function Process() {
+export default function Process({ hideHeader = false }: { hideHeader?: boolean } = {}) {
   return (
-    <section className="section bg-ink-950/40">
-      <div className="container-px mx-auto max-w-8xl">
-        <SectionHeader eyebrow="How We Work" title="A smarter way to grow." />
+    <section className="section bg-navy-2">
+      <SectionPhotoBg src="/backgrounds/process.jpg" />
+      <div className="container-px relative z-10 mx-auto max-w-8xl">
+                  {/* Keeps the page outline intact when the visible header is
+              suppressed — without it the cards below jump from h1 to h3. */}
+          {hideHeader && <h2 className="sr-only">How We Work</h2>}
+
+{!hideHeader && (
+          <SectionHeader eyebrow="How We Work" title="A smarter way to grow." />
+        )}
 
         <div className="relative mt-16 grid grid-cols-1 gap-8 md:grid-cols-4">
           <div
@@ -46,14 +54,14 @@ export default function Process() {
           {steps.map((step, i) => (
             <Reveal key={step.number} delay={i * 120} className="relative">
               <div className="relative flex flex-col items-start">
-                <div className="relative z-10 flex h-16 w-16 items-center justify-center rounded-2xl border border-white/10 bg-ink-800 text-accent-300 shadow-glow">
+                <div className="relative z-10 flex h-16 w-16 items-center justify-center rounded-2xl border border-white/10 bg-navy text-primary shadow-glow">
                   <step.icon size={26} />
                 </div>
-                <span className="mt-5 text-xs font-semibold tracking-widest text-white/30">
+                <span className="mt-5 text-xs font-semibold tracking-widest text-ondark">
                   STEP {step.number}
                 </span>
                 <h3 className="mt-2 text-xl font-bold text-white">{step.title}</h3>
-                <p className="mt-2.5 text-sm leading-relaxed text-white/55">{step.description}</p>
+                <p className="mt-2.5 text-sm leading-relaxed text-ondark">{step.description}</p>
               </div>
             </Reveal>
           ))}

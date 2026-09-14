@@ -1,3 +1,4 @@
+import Seo from "../components/ui/Seo";
 import { CONTACT } from "../data/constants";
 
 const LAST_UPDATED = "August 31, 2026";
@@ -6,11 +7,16 @@ export default function Terms() {
   return (
     <main className="section">
       <div className="container-px mx-auto max-w-3xl">
+      <Seo
+        title="Terms of Service"
+        description="The terms that apply when you use the WikTech Solution website and services."
+        path="/terms"
+      />
         <span className="eyebrow">Legal</span>
         <h1 className="mt-5 text-3xl font-extrabold sm:text-4xl">Terms of Service</h1>
-        <p className="mt-3 text-sm text-white/40">Last updated: {LAST_UPDATED}</p>
+        <p className="mt-3 text-sm text-ondark">Last updated: {LAST_UPDATED}</p>
 
-        <div className="mt-10 space-y-8 text-sm leading-relaxed text-white/65">
+        <div className="mt-10 space-y-8 text-sm leading-relaxed text-ondark">
           <section>
             <h2 className="text-lg font-bold text-white">Acceptance of Terms</h2>
             <p className="mt-2">
@@ -76,7 +82,7 @@ export default function Terms() {
             <h2 className="text-lg font-bold text-white">Contact Us</h2>
             <p className="mt-2">
               For questions about these terms, contact us at{" "}
-              <a href={`mailto:${CONTACT.email}`} className="text-accent-300 hover:underline">
+              <a href={`mailto:${CONTACT.email}`} className="inline-block py-1 text-primary hover:underline">
                 {CONTACT.email}
               </a>
               .

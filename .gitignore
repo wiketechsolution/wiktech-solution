@@ -6,3 +6,11 @@ dist-ssr
 .DS_Store
 /data/
 .claude/
+
+# Local environment secrets
+.env
+.env.*
+!.env.example
+
+# Windows artifact from a shell redirect, never project content
+nul

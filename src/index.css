@@ -2,27 +2,70 @@
 @tailwind components;
 @tailwind utilities;
 
+/* ---------------------------------------------------------------------------
+   WikTech brand tokens (build spec 3.1)
+   Held as space-separated RGB channels rather than hex so Tailwind can compose
+   them with an alpha value — `bg-primary/10` and friends resolve through
+   `rgb(var(--color-primary) / <alpha-value>)` in tailwind.config.js.
+   Components must reference the token utilities, never a raw hex.
+   --------------------------------------------------------------------------- */
+:root {
+  /* Brand */
+  --color-primary: 109 180 184; /* #6DB4B8 teal — buttons, accent lines, icons, active tab */
+  --color-primary-hover: 90 163 167; /* #5AA3A7 */
+  --color-primary-strong: 47 122 127; /* #2F7A7F — teal TEXT and LINKS on white (AA) */
+  --color-primary-soft: 230 243 243; /* #E6F3F3 — section tints, chips, icon circles */
+
+  --color-secondary: 107 108 156; /* #6B6C9C lavender — feature sections, card accents */
+  --color-secondary-hover: 85 86 138; /* #55568A */
+  --color-secondary-soft: 239 239 246; /* #EFEFF6 */
+
+  --color-dark: 14 29 48; /* #0E1D30 navy — headings, dark sections, footer */
+  --color-dark-2: 38 47 76; /* #262F4C — cards and borders on dark sections */
+
+  /* Neutrals */
+  --color-heading: 14 29 48; /* #0E1D30 */
+  --color-text: 74 85 104; /* #4A5568 */
+  --color-muted: 107 114 128; /* #6B7280 */
+  --color-border: 221 227 234; /* #DDE3EA */
+  --color-card: 255 255 255;
+  --color-white: 255 255 255;
+  --color-on-dark-muted: 184 196 210; /* #B8C4D2 — body copy on navy/gradient sections */
+}
+
+/* The logo backdrop: navy with a teal glow top-right and lavender bottom-left. */
+.bg-brand-gradient {
+  background:
+    radial-gradient(circle at 92% 18%, rgba(79, 134, 139, 0.95) 0%, rgba(79, 134, 139, 0) 45%),
+    radial-gradient(circle at 4% 82%, rgba(78, 85, 122, 0.95) 0%, rgba(78, 85, 122, 0) 45%),
+    rgb(var(--color-dark));
+}
+
 @layer base {
   * {
-    @apply border-ink-500/40;
+    @apply border-line;
   }
   html {
     scroll-behavior: smooth;
     -webkit-tap-highlight-color: transparent;
   }
   body {
-    @apply bg-ink-900 text-white font-sans antialiased;
-    background-image: radial-gradient(ellipse 80% 50% at 50% -10%, rgba(110, 92, 255, 0.18), transparent);
-    background-repeat: no-repeat;
+    @apply bg-navy text-ondark font-sans antialiased;
   }
   h1, h2, h3, h4 {
-    @apply font-display tracking-tight;
+    @apply font-display tracking-tight text-white;
+  }
+  /* A display utility (grid, flex…) outranks the `hidden` attribute's UA
+     `display: none`, which silently leaves hidden tab panels on screen.
+     Restore the attribute's meaning for every element. */
+  [hidden] {
+    display: none !important;
   }
   ::selection {
-    @apply bg-accent-500/40 text-white;
+    @apply bg-primary/40 text-navy;
   }
   :focus-visible {
-    outline: 2px solid #8E7DFF;
+    outline: 3px solid rgb(var(--color-primary));
     outline-offset: 3px;
   }
   ::-webkit-scrollbar {
@@ -30,15 +73,80 @@
     height: 10px;
   }
   ::-webkit-scrollbar-track {
-    background: #0A0A0F;
+    background: rgb(var(--color-dark));
   }
   ::-webkit-scrollbar-thumb {
-    background: #2E2E3D;
+    background: rgb(var(--color-dark-2));
     border-radius: 999px;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: #4230B3;
+    background: rgb(var(--color-primary));
   }
+}
+
+/* Signature motif (spec 3.6): a teal disc bleeding off the edge of a section
+   with two thin concentric rings around it. Decorative only. */
+.ring-motif {
+  position: absolute;
+  border-radius: 9999px;
+  background: rgb(var(--color-primary) / 0.9);
+  pointer-events: none;
+}
+.ring-motif::before,
+.ring-motif::after {
+  content: "";
+  position: absolute;
+  border-radius: 9999px;
+  border: 2px solid rgba(255, 255, 255, 0.85);
+}
+.ring-motif::before {
+  inset: -18px;
+}
+.ring-motif::after {
+  inset: -34px;
+  border-width: 1.5px;
+  opacity: 0.6;
+}
+
+/* Highlight word box (spec 3.6): a key word set in a solid teal block, tilted
+   slightly. Navy text, because white on teal fails contrast. */
+.hl-word {
+  display: inline-block;
+  border-radius: 6px;
+  background: rgb(var(--color-primary));
+  color: rgb(var(--color-dark));
+  padding: 0 0.4em;
+  transform: rotate(-2deg);
+}
+
+/* The lavender testimonial band. The muted on-dark tone only reaches 2.8:1
+   against lavender, so copy and chips go white inside it. */
+.on-lavender {
+  color: #fff;
+}
+.on-lavender p,
+.on-lavender li,
+.on-lavender span,
+.on-lavender svg {
+  color: #fff;
+}
+.on-lavender .eyebrow {
+  border-color: rgba(255, 255, 255, 0.35);
+  background: rgba(255, 255, 255, 0.16);
+  color: #fff;
+}
+
+/* The site sits on navy throughout, so this is the default rather than an
+   exception; it is kept as an explicit hook for gradient and lavender blocks. */
+.on-dark {
+  color: rgb(var(--color-on-dark-muted));
+}
+.on-dark h1,
+.on-dark h2,
+.on-dark h3,
+.on-dark h4,
+.on-dark strong {
+  color: #fff;
 }
 
 @layer components {
@@ -48,43 +156,91 @@
   .section {
     @apply relative py-20 sm:py-28;
   }
+  /* A page header already provides the top spacing for the section below it. */
+  .page-hero + .section {
+    @apply pt-0;
+  }
   .eyebrow {
-    @apply inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-accent-300 backdrop-blur-sm;
+    @apply inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-primary;
   }
   .btn {
     @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3.5 text-sm font-semibold transition-all duration-300 whitespace-nowrap;
   }
+  /* Teal fill always carries navy text — white on teal fails contrast (spec 3.1). */
   .btn-primary {
-    @apply btn bg-accent-500 text-white shadow-glow hover:bg-accent-400 hover:-translate-y-0.5 active:translate-y-0;
+    @apply btn bg-primary text-navy shadow-[0_8px_30px_-8px_rgb(var(--color-primary)/0.65)] hover:bg-primary-hover hover:-translate-y-0.5 active:translate-y-0;
   }
   .btn-secondary {
-    @apply btn border border-white/15 bg-white/5 text-white backdrop-blur-sm hover:bg-white/10 hover:-translate-y-0.5 active:translate-y-0;
+    @apply btn bg-secondary text-white hover:bg-secondary-hover hover:-translate-y-0.5 active:translate-y-0;
   }
   .btn-ghost {
-    @apply btn text-white/80 hover:text-white;
+    @apply btn text-ondark hover:text-white;
+  }
+
+  /* The white pill CTA introduced by the hero. Shared so the repeating CTAs
+     further down the page stay pixel-identical to it. */
+  .btn-hero {
+    @apply inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full bg-primary px-7 py-3.5 text-sm font-semibold text-navy transition-transform duration-300 hover:scale-105 active:scale-100;
+  }
+
+  /* Secondary partner to .btn-hero — same geometry, outlined instead of filled. */
+  .btn-hero-secondary {
+    @apply inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full border-[1.5px] border-white/70 px-7 py-3.5 text-sm font-semibold text-white transition-all duration-300 hover:scale-105 hover:bg-white hover:text-navy active:scale-100;
   }
   .card {
-    @apply rounded-2xl border border-white/10 bg-white/[0.03] backdrop-blur-sm shadow-card;
+    @apply rounded-2xl border border-white/10 bg-navy-2 shadow-card;
+  }
+
+  /* Brand buttons (spec 3.4). White on teal fails contrast, so a teal fill
+     always carries navy text; teal text on white uses the darker `strong`. */
+  .btn-brand {
+    @apply inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full bg-primary px-7 py-3.5 text-sm font-bold text-navy transition-all duration-300 hover:-translate-y-0.5 hover:bg-primary-hover hover:shadow-[0_10px_30px_-8px_rgb(var(--color-primary)/0.7)] active:translate-y-0;
+  }
+  .btn-brand-alt {
+    @apply inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full bg-secondary px-7 py-3.5 text-sm font-bold text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-secondary-hover active:translate-y-0;
+  }
+  .btn-brand-outline {
+    @apply inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full border-[1.5px] border-white/80 px-7 py-3.5 text-sm font-bold text-white transition-all duration-300 hover:bg-white hover:text-navy;
+  }
+  /* Skip link: off-screen until it takes focus. */
+  .skip-link {
+    @apply absolute left-4 top-4 z-[200] -translate-y-24 rounded-lg bg-primary px-5 py-3 text-sm font-bold text-navy transition-transform focus:translate-y-0;
   }
   .field {
-    @apply w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-white placeholder-white/35 outline-none transition-colors focus:border-accent-400/60 focus:bg-white/[0.07];
+    @apply w-full rounded-xl border border-white/15 bg-navy-2 px-4 py-3 text-sm text-white placeholder-ondark/60 outline-none transition-colors focus:border-primary focus:bg-navy-2;
   }
   .field-label {
-    @apply mb-1.5 block text-xs font-medium text-white/60;
+    @apply mb-1.5 block text-xs font-medium text-ondark;
   }
   .field-error {
-    @apply mt-1.5 text-xs text-rose-400;
+    @apply mt-1.5 text-xs text-rose-500;
   }
 }
 
 @layer utilities {
+  /* Horizontal nav bar scrolls on narrow screens without showing a scrollbar. */
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
   .text-gradient {
-    @apply bg-clip-text text-transparent bg-gradient-to-r from-white via-white to-accent-200;
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-white via-white to-primary;
   }
   .reveal {
     opacity: 0;
   }
   .reveal.in-view {
+    animation: fade-up 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+
+  /* Same fade-up, fired on page load rather than on scroll. Hero content is
+     already in view, so waiting for the observer would just delay it.
+     Stagger siblings with an inline animation-delay. */
+  .hero-rise {
+    opacity: 0;
     animation: fade-up 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
   }
 }
@@ -99,7 +255,297 @@
     transition-duration: 0.001ms !important;
     scroll-behavior: auto !important;
   }
-  .reveal {
+  .reveal,
+  .hero-rise {
     opacity: 1 !important;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Click feedback
+   Unlayered on purpose: these rules have to win against the Tailwind utility
+   layer so a pressed element squashes even when it carries its own transforms.
+   --------------------------------------------------------------------------- */
+
+/* The overlay every burst is drawn into. Above the modal's z-[100] so a click
+   inside a dialog still answers, and never in the way of the pointer. */
+.fx-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  overflow: hidden;
+  pointer-events: none;
+  contain: layout paint;
+}
+
+/* Positioned at the click point; children centre themselves on it. */
+.fx-burst {
+  position: absolute;
+  height: 0;
+  width: 0;
+}
+
+.fx-ring {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 20px;
+  width: 20px;
+  margin: -10px 0 0 -10px;
+  border-radius: 999px;
+  border: 2px solid rgba(109, 180, 184, 0.95);
+  animation: fx-ring 0.62s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* A second, slower ring chasing the first — reads as depth rather than a blip. */
+.fx-ring-trail {
+  border-color: rgba(107, 108, 156, 0.55);
+  animation-delay: 90ms;
+  animation-duration: 0.72s;
+}
+
+@keyframes fx-ring {
+  0% {
+    transform: scale(0.3);
+    opacity: 0;
+  }
+  14% {
+    opacity: 1;
+  }
+  100% {
+    transform: scale(4.8);
+    opacity: 0;
+    border-width: 1px;
+  }
+}
+
+.fx-glow {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 130px;
+  width: 130px;
+  margin: -65px 0 0 -65px;
+  border-radius: 999px;
+  background: radial-gradient(circle, rgba(109, 180, 184, 0.45), rgba(109, 180, 184, 0) 68%);
+  animation: fx-glow 0.55s ease-out forwards;
+}
+
+@keyframes fx-glow {
+  0% {
+    transform: scale(0.25);
+    opacity: 0.95;
+  }
+  100% {
+    transform: scale(1.55);
+    opacity: 0;
+  }
+}
+
+.fx-spark {
+  position: absolute;
+  left: 0;
+  top: 0;
+  border-radius: 999px;
+  background: #2f7a7f;
+  box-shadow: 0 0 8px rgba(109, 180, 184, 0.9);
+  animation: fx-spark 0.68s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Rotate first, then travel: --fx-angle aims the spark, --fx-distance throws it. */
+@keyframes fx-spark {
+  0% {
+    transform: translate(-50%, -50%) rotate(var(--fx-angle)) translateX(4px) scale(1);
+    opacity: 1;
+  }
+  70% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-50%, -50%) rotate(var(--fx-angle)) translateX(var(--fx-distance)) scale(0);
+    opacity: 0;
+  }
+}
+
+/* Primary CTAs burst white against the indigo glow. */
+.fx-burst-strong .fx-ring {
+  border-color: rgba(47, 122, 127, 0.95);
+}
+.fx-burst-strong .fx-ring-trail {
+  border-color: rgba(107, 108, 156, 0.7);
+}
+.fx-burst-strong .fx-glow {
+  height: 180px;
+  width: 180px;
+  margin: -90px 0 0 -90px;
+  background: radial-gradient(circle, rgba(109, 180, 184, 0.6), rgba(109, 180, 184, 0) 68%);
+}
+.fx-burst-strong .fx-spark {
+  background: #0e1d30;
+  box-shadow: 0 0 10px rgba(109, 180, 184, 0.95);
+}
+
+/* A bare click on the page: just a whisper of a ring. */
+.fx-burst-subtle .fx-ring {
+  height: 14px;
+  width: 14px;
+  margin: -7px 0 0 -7px;
+  border-width: 1px;
+  border-color: rgba(109, 180, 184, 0.5);
+  animation-duration: 0.5s;
+}
+.fx-burst-subtle .fx-glow {
+  height: 80px;
+  width: 80px;
+  margin: -40px 0 0 -40px;
+  background: radial-gradient(circle, rgba(109, 180, 184, 0.22), rgba(109, 180, 184, 0) 70%);
+  animation-duration: 0.45s;
+}
+
+/* ---------------------------------------------------------------------------
+   Page turn
+   Navigating turns the outgoing page away like a leaf in a book while the
+   incoming page is revealed underneath it.
+   --------------------------------------------------------------------------- */
+
+.book {
+  position: relative;
+}
+
+/* The incoming page, coming up out of shadow as the leaf clears it.
+   Filled `backwards`, not `both`: the wrapper drops back to its own styles once
+   the animation ends, so it is not left holding a transform — an element with
+   any transform, even the identity, becomes a containing block for `fixed`
+   descendants and would quietly break the next fixed element added to a page. */
+.book-page {
+  animation: book-page-in 0.72s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+@keyframes book-page-in {
+  0% {
+    opacity: 0.2;
+    transform-origin: 0% 0%;
+    transform: perspective(1800px) rotate3d(1, -1, 0, 2deg) scale(0.985);
+  }
+  55% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* The outgoing page, pinned to the viewport and peeled up by its bottom-right
+   corner — the corner you would actually take hold of to turn a page.
+   The rotation runs about the diagonal axis (1, -1, 0) anchored at the opposite
+   corner, so the top-left stays put like a bound corner while the bottom-right
+   lifts and sweeps away.
+   `perspective()` rides in the transform rather than sitting on .book as a
+   property: perspective on an ancestor would make it the containing block for
+   this fixed element, and the leaf has to measure itself against the viewport. */
+.book-leaf {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  overflow: hidden;
+  pointer-events: none;
+  background-color: #0e1d30;
+  transform-origin: 0% 0%;
+  backface-visibility: hidden;
+  will-change: transform;
+  animation: book-turn 0.72s cubic-bezier(0.6, 0.02, 0.35, 1) forwards;
+}
+
+@keyframes book-turn {
+  0% {
+    transform: perspective(1800px) rotate3d(1, -1, 0, 0deg);
+    opacity: 1;
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    transform: perspective(1800px) rotate3d(1, -1, 0, -116deg);
+    opacity: 0;
+  }
+}
+
+/* Carries the outgoing page at the offset the reader had left it at. The body
+   backdrop is repeated here rather than on .book-leaf so it stays aligned to
+   the top of the document, exactly as body paints it, instead of drifting to
+   the top of the viewport when the reader had scrolled. */
+.book-leaf-page {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  background-color: #0e1d30;
+}
+
+/* The leaf is a snapshot of the page as the reader left it, so its copy must
+   not replay entrance animations: a freshly mounted Reveal would trip its
+   observer and start from translateY(24px), sliding the leaf's content out of
+   register with what was on screen a moment earlier. */
+.book-leaf .reveal,
+.book-leaf .hero-rise {
+  opacity: 1 !important;
+  animation: none !important;
+}
+
+/* Paper catches less light as it lifts — darkest at the anchored top-left
+   corner, clearing toward the bottom-right corner doing the lifting. */
+.book-leaf-shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(0, 0, 0, 0.78), rgba(0, 0, 0, 0.14) 52%, rgba(0, 0, 0, 0) 80%);
+  opacity: 0;
+  animation: book-shade 0.72s ease-in forwards;
+}
+
+@keyframes book-shade {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+/* A glint on the corner being lifted, so it reads as a sheet catching the light
+   rather than a panel simply rotating. */
+.book-leaf-edge {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    115% 115% at 100% 100%,
+    rgba(109, 180, 184, 0.34),
+    rgba(109, 180, 184, 0.1) 32%,
+    transparent 55%
+  );
+  opacity: 0;
+  animation: book-edge 0.72s ease-out forwards;
+}
+
+@keyframes book-edge {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  35% {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fx-layer {
+    display: none;
+  }
+  .book-page {
+    opacity: 1 !important;
+  }
+  /* The leaf is skipped in JS under reduced motion; belt and braces. */
+  .book-leaf {
+    display: none;
   }
 }
