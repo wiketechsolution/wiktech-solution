@@ -1,5 +1,6 @@
-# Placeholder domain — update alongside index.html and src/data/constants.ts before launch.
+# Live Railway domain. Update here, index.html, sitemap.xml and src/components/ui/Seo.tsx
+# together if a custom domain is added.
 User-agent: *
 Allow: /
 
-Sitemap: https://www.wiktechsolution.example/sitemap.xml
+Sitemap: https://wiktech-solution-production.up.railway.app/sitemap.xml

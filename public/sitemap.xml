@@ -1,201 +1,201 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Placeholder domain — replace wiktechsolution.example everywhere before launch
-     (index.html, robots.txt, src/components/ui/Seo.tsx). -->
+<!-- Live Railway domain. If a custom domain is added, update this file,
+     index.html, robots.txt and src/components/ui/Seo.tsx together. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://www.wiktechsolution.example/</loc>
+    <loc>https://wiktech-solution-production.up.railway.app/</loc>
     <lastmod>2026-09-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://www.wiktechsolution.example/services</loc>
+    <loc>https://wiktech-solution-production.up.railway.app/services</loc>
     <lastmod>2026-09-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.wiktechsolution.example/process</loc>
+    <loc>https://wiktech-solution-production.up.railway.app/process</loc>
     <lastmod>2026-09-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.wiktechsolution.example/industries</loc>
+    <loc>https://wiktech-solution-production.up.railway.app/industries</loc>
     <lastmod>2026-09-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.wiktechsolution.example/results</loc>
+    <loc>https://wiktech-solution-production.up.railway.app/results</loc>
     <lastmod>2026-09-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.wiktechsolution.example/roi-calculator</loc>
+    <loc>https://wiktech-solution-production.up.railway.app/roi-calculator</loc>
     <lastmod>2026-09-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.wiktechsolution.example/case-studies</loc>
+    <loc>https://wiktech-solution-production.up.railway.app/case-studies</loc>
     <lastmod>2026-09-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.wiktechsolution.example/about</loc>
+    <loc>https://wiktech-solution-production.up.railway.app/about</loc>
     <lastmod>2026-09-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.wiktechsolution.example/pricing</loc>
+    <loc>https://wiktech-solution-production.up.railway.app/pricing</loc>
     <lastmod>2026-09-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.wiktechsolution.example/faq</loc>
+    <loc>https://wiktech-solution-production.up.railway.app/faq</loc>
     <lastmod>2026-09-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.wiktechsolution.example/blog</loc>
+    <loc>https://wiktech-solution-production.up.railway.app/blog</loc>
     <lastmod>2026-09-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.wiktechsolution.example/marketing-audit</loc>
+    <loc>https://wiktech-solution-production.up.railway.app/marketing-audit</loc>
     <lastmod>2026-09-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.wiktechsolution.example/contact</loc>
+    <loc>https://wiktech-solution-production.up.railway.app/contact</loc>
     <lastmod>2026-09-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.wiktechsolution.example/booking</loc>
+    <loc>https://wiktech-solution-production.up.railway.app/booking</loc>
     <lastmod>2026-09-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.wiktechsolution.example/privacy</loc>
+    <loc>https://wiktech-solution-production.up.railway.app/privacy</loc>
     <lastmod>2026-09-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.wiktechsolution.example/terms</loc>
+    <loc>https://wiktech-solution-production.up.railway.app/terms</loc>
     <lastmod>2026-09-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.wiktechsolution.example/services/performance-marketing</loc>
+    <loc>https://wiktech-solution-production.up.railway.app/services/performance-marketing</loc>
     <lastmod>2026-09-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://www.wiktechsolution.example/services/social-media-marketing</loc>
+    <loc>https://wiktech-solution-production.up.railway.app/services/social-media-marketing</loc>
     <lastmod>2026-09-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://www.wiktechsolution.example/services/seo</loc>
+    <loc>https://wiktech-solution-production.up.railway.app/services/seo</loc>
     <lastmod>2026-09-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://www.wiktechsolution.example/services/web-design-development</loc>
+    <loc>https://wiktech-solution-production.up.railway.app/services/web-design-development</loc>
     <lastmod>2026-09-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://www.wiktechsolution.example/services/branding</loc>
+    <loc>https://wiktech-solution-production.up.railway.app/services/branding</loc>
     <lastmod>2026-09-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://www.wiktechsolution.example/services/content-creative</loc>
+    <loc>https://wiktech-solution-production.up.railway.app/services/content-creative</loc>
     <lastmod>2026-09-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://www.wiktechsolution.example/services/strategy-planning</loc>
+    <loc>https://wiktech-solution-production.up.railway.app/services/strategy-planning</loc>
     <lastmod>2026-09-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://www.wiktechsolution.example/services/ui-ux-design</loc>
+    <loc>https://wiktech-solution-production.up.railway.app/services/ui-ux-design</loc>
     <lastmod>2026-09-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://www.wiktechsolution.example/services/development</loc>
+    <loc>https://wiktech-solution-production.up.railway.app/services/development</loc>
     <lastmod>2026-09-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://www.wiktechsolution.example/services/testing-debugging</loc>
+    <loc>https://wiktech-solution-production.up.railway.app/services/testing-debugging</loc>
     <lastmod>2026-09-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://www.wiktechsolution.example/services/launch-maintenance</loc>
+    <loc>https://wiktech-solution-production.up.railway.app/services/launch-maintenance</loc>
     <lastmod>2026-09-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://www.wiktechsolution.example/services/analytics-performance</loc>
+    <loc>https://wiktech-solution-production.up.railway.app/services/analytics-performance</loc>
     <lastmod>2026-09-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://www.wiktechsolution.example/services/security-compliance</loc>
+    <loc>https://wiktech-solution-production.up.railway.app/services/security-compliance</loc>
     <lastmod>2026-09-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://www.wiktechsolution.example/services/crm-solutions</loc>
+    <loc>https://wiktech-solution-production.up.railway.app/services/crm-solutions</loc>
     <lastmod>2026-09-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://www.wiktechsolution.example/case-studies/ecommerce-revenue-growth</loc>
+    <loc>https://wiktech-solution-production.up.railway.app/case-studies/ecommerce-revenue-growth</loc>
     <lastmod>2026-09-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://www.wiktechsolution.example/case-studies/real-estate-qualified-leads</loc>
+    <loc>https://wiktech-solution-production.up.railway.app/case-studies/real-estate-qualified-leads</loc>
     <lastmod>2026-09-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://www.wiktechsolution.example/case-studies/restaurant-local-visibility</loc>
+    <loc>https://wiktech-solution-production.up.railway.app/case-studies/restaurant-local-visibility</loc>
     <lastmod>2026-09-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>

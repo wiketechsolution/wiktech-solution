@@ -1,8 +1,9 @@
 import { useEffect } from "react";
 
 const SITE_NAME = "WikTech Solution";
-/* [[ADD: real domain]] — also update index.html, robots.txt and sitemap.xml. */
-const ORIGIN = "https://www.wiktechsolution.example";
+/* Live Railway domain. Update index.html, robots.txt and sitemap.xml to match
+   if a custom domain is added. */
+const ORIGIN = "https://wiktech-solution-production.up.railway.app";
 
 function setMeta(selector: string, attr: string, value: string) {
   let el = document.head.querySelector<HTMLMetaElement | HTMLLinkElement>(selector);

@@ -1,5 +1,6 @@
 import SectionHeader from "../ui/Section";
 import ContentNeeded from "../ui/ContentNeeded";
+import { SHOW_PLACEHOLDERS } from "../../lib/contentFlags";
 
 /**
  * Awards and honours (spec 5.9 / §6.14): an overall rating beside a row of
@@ -21,6 +22,8 @@ export default function AwardsBlock({
   badges?: { name: string; src: string }[];
 }) {
   const hasContent = typeof rating === "number" || badges.length > 0;
+
+  if (!hasContent && !SHOW_PLACEHOLDERS) return null;
 
   return (
     <section className="section bg-navy-2">

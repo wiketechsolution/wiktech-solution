@@ -2,6 +2,7 @@ import { useState } from "react";
 import SectionHeader from "../ui/Section";
 import Reveal from "../ui/Reveal";
 import ContentNeeded from "../ui/ContentNeeded";
+import { SHOW_PLACEHOLDERS } from "../../lib/contentFlags";
 
 /**
  * Tech-stack tabs for a service page (spec §6.8), and the same filter grid the
@@ -25,6 +26,8 @@ export default function TechStackTabs({
   // "All" first, matching the mockup's filter row.
   const tabs = groups.length > 0 ? ["All", ...groups] : [];
   const [active, setActive] = useState("All");
+
+  if (tabs.length === 0 && !SHOW_PLACEHOLDERS) return null;
 
   const visible =
     active === "All"

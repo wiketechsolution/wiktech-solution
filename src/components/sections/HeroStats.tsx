@@ -1,6 +1,7 @@
 import Counter from "../ui/Counter";
 import ContentNeeded from "../ui/ContentNeeded";
 import { heroStats } from "../../data/stats";
+import { SHOW_PLACEHOLDERS } from "../../lib/contentFlags";
 
 /**
  * The three animated figures under the hero call to action (spec 5.1).
@@ -12,6 +13,7 @@ import { heroStats } from "../../data/stats";
  */
 export default function HeroStats() {
   if (heroStats.length === 0) {
+    if (!SHOW_PLACEHOLDERS) return null;
     return (
       <div className="mx-auto max-w-xl">
         <ContentNeeded

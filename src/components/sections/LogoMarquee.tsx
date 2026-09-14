@@ -1,4 +1,5 @@
 import ContentNeeded from "../ui/ContentNeeded";
+import { SHOW_PLACEHOLDERS } from "../../lib/contentFlags";
 
 /**
  * Infinite logo strip (spec 5.12 / §6.2).
@@ -15,6 +16,9 @@ export default function LogoMarquee({
   /** Real client or publication logos: { name, src } from /public. */
   logos?: { name: string; src: string }[];
 }) {
+  // A strip with no logos is just a stray heading in production.
+  if (logos.length === 0 && !SHOW_PLACEHOLDERS) return null;
+
   return (
     <section className="border-y border-white/10 bg-navy py-14">
       <div className="container-px mx-auto max-w-8xl">

@@ -3,6 +3,7 @@ import { Play } from "lucide-react";
 import SectionHeader from "../ui/Section";
 import Reveal from "../ui/Reveal";
 import ContentNeeded from "../ui/ContentNeeded";
+import { SHOW_PLACEHOLDERS } from "../../lib/contentFlags";
 
 export interface VideoTestimonial {
   id: string;
@@ -23,6 +24,8 @@ export interface VideoTestimonial {
  */
 export default function VideoTestimonials({ videos = [] }: { videos?: VideoTestimonial[] }) {
   const [playing, setPlaying] = useState<string | null>(null);
+
+  if (videos.length === 0 && !SHOW_PLACEHOLDERS) return null;
 
   return (
     <section className="section bg-navy">

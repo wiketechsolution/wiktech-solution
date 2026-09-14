@@ -18,6 +18,7 @@ import CTA from "../components/sections/CTA";
 import { services } from "../data/services";
 import { getServiceDetail } from "../data/serviceDetails";
 import { faqs } from "../data/faq";
+import { SHOW_PLACEHOLDERS } from "../lib/contentFlags";
 
 /** The 18-section service template from build spec §6, one page per service. */
 export default function ServiceDetailPage() {
@@ -30,6 +31,9 @@ export default function ServiceDetailPage() {
   const detail = getServiceDetail(service.id);
   // The first three capabilities double as the sub-service cards (spec §6.4).
   const subServices = service.features.slice(0, 3);
+  // A section with no supplied content is only worth rendering in development,
+  // where its "content needed" note tells us what is outstanding.
+  const show = (hasContent: boolean) => hasContent || SHOW_PLACEHOLDERS;
 
   return (
     <>
@@ -120,6 +124,7 @@ export default function ServiceDetailPage() {
       <LogoMarquee heading="We're featured in" />
 
       {/* 3 — Problem and solution */}
+      {show(Boolean(detail.problem)) && (
       <section className="section bg-navy-2">
         <div className="container-px mx-auto grid max-w-8xl items-center gap-12 lg:grid-cols-2">
           <Reveal>
@@ -148,6 +153,7 @@ export default function ServiceDetailPage() {
           </Reveal>
         </div>
       </section>
+      )}
 
       {/* 4 — Sub-services */}
       <section className="section bg-navy">
@@ -176,6 +182,7 @@ export default function ServiceDetailPage() {
       </section>
 
       {/* 5 — Benefits */}
+      {show(Boolean(detail.benefits?.length)) && (
       <section className="section bg-navy-2">
         <div className="container-px mx-auto max-w-8xl">
           <SectionHeader
@@ -207,8 +214,10 @@ export default function ServiceDetailPage() {
           </div>
         </div>
       </section>
+      )}
 
       {/* 6 — Offerings */}
+      {show(Boolean(detail.offerings?.length)) && (
       <section className="section bg-navy">
         <div className="container-px mx-auto max-w-8xl">
           <SectionHeader eyebrow="Our offering" title="How the work is delivered" />
@@ -243,6 +252,7 @@ export default function ServiceDetailPage() {
           </div>
         </div>
       </section>
+      )}
 
       {/* 7 — Industries */}
       <Industries />
@@ -259,6 +269,7 @@ export default function ServiceDetailPage() {
       />
 
       {/* 11 — Statistics band */}
+      {show(Boolean(detail.stats?.length)) && (
       <section className="section on-dark bg-brand-gradient">
         <div className="container-px mx-auto max-w-8xl">
           {detail.stats?.length ? (
@@ -280,11 +291,13 @@ export default function ServiceDetailPage() {
           )}
         </div>
       </section>
+      )}
 
       {/* 12 — Testimonials */}
       <Testimonials />
 
       {/* 13 — Trends */}
+      {show(Boolean(detail.trends?.length)) && (
       <section className="section bg-navy-2">
         <div className="container-px mx-auto max-w-8xl">
           <SectionHeader
@@ -323,6 +336,7 @@ export default function ServiceDetailPage() {
           </div>
         </div>
       </section>
+      )}
 
       {/* 14 — Awards */}
       <AwardsBlock />
